@@ -9,6 +9,19 @@ Alt Registry is a World of Warcraft: Forever addon that tracks your own characte
 - **Activity** shows mail in transit, letters expiring soon, instance lockouts, and crafting cooldowns.
 - **Tooltips** can show which alts hold an item or still need to learn a recipe.
 
+## Screenshots
+
+![Alt Registry Roster with character levels, profession skills, gold, and free bag slots](docs/screenshots/roster.png)
+
+<details>
+<summary>Gear and Talents</summary>
+
+![Alt Registry Gear with the current character's 3D model, equipment slots, and stats](docs/screenshots/gear.png)
+
+![Alt Registry Talents showing the Arcane, Fire, and Frost trees and invested points](docs/screenshots/talents.png)
+
+</details>
+
 ## Install
 
 1. Download [AltRegistry.zip](https://github.com/impatus/AltRegistry/releases/latest/download/AltRegistry.zip) and extract it.
