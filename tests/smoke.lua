@@ -11,9 +11,9 @@ local function object(kind, parent)
 end
 local function noop() end
 for _, name in ipairs({ "SetAllPoints", "SetFrameLevel", "SetFrameStrata",
-    "SetScale", "SetMovable", "SetClampedToScreen", "EnableMouse", "EnableMouseWheel", "SetClipsChildren",
-    "RegisterForDrag", "SetTextInsets", "SetAutoFocus", "SetTextColor",
-    "SetJustifyH", "SetJustifyV", "SetWordWrap", "SetAlpha", "SetTexCoord", "SetTexture", "SetColorTexture",
+    "SetScale", "SetMovable", "SetClampedToScreen", "EnableMouse", "EnableKeyboard", "EnableMouseWheel", "SetClipsChildren",
+    "RegisterForDrag", "SetTextInsets", "SetAutoFocus",
+    "SetJustifyV", "SetWordWrap", "SetAlpha", "SetTexCoord", "SetColorTexture",
     "SetVertexColor", "SetAtlas", "SetDesaturated", "SetMaxLetters", "SetCursorPosition", "SetStartPoint",
     "SetEndPoint", "SetThickness", "SetPortraitZoom", "SetFacing", "UpdateScrollChildRect" }) do
     methods[name] = noop
@@ -39,7 +39,13 @@ end
 function methods:GetWidth() return self.w end
 function methods:GetHeight() return self.h end
 function methods:GetTop() return 800 end
+function methods:GetBottom() return self.bottom or 500 end
 function methods:GetEffectiveScale() return .75 end
+function methods:IsMouseOver() return self.mouseOver end
+function methods:SetPropagateKeyboardInput(value) self.propagatesKeyboard = value end
+function methods:SetJustifyH(value) self.justifyH = value end
+function methods:SetTextColor(...) self.textColor = { ... } end
+function methods:SetTexture(value) self.texture = value end
 function methods:SetText(value)
     local changed = self.text ~= value
     self.text = value
@@ -421,6 +427,40 @@ local function findText(parent, label)
         if child.kind == "FontString" and child.text == label and inside(child, parent) then return child end
     end
 end
+
+-- The class dropdown uses the addon theme even when the stock menu API exists.
+MenuUtil = { CreateContextMenu = function() error("Stock menu opened") end }
+assert(findText(UI.root, "Roster")).parent:Click()
+local classFilter = assert(findText(UI.root, "All classes  v")).parent
+classFilter:Click()
+local dropdown = assert(UI.dropdown)
+local currentClass = assert(findText(dropdown, "All classes"))
+assert(dropdown.skin.grain.texture == AL.media .. "Leather" and dropdown:GetWidth() == classFilter:GetWidth())
+assert(currentClass.justifyH == "LEFT" and currentClass.textColor[1] == UI.gold[1])
+dropdown.mouseOver = true
+fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+assert(dropdown:IsShown())
+dropdown.mouseOver = false
+fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+assert(not dropdown:IsShown())
+classFilter:Click()
+classFilter:Click()
+assert(not dropdown:IsShown())
+classFilter.bottom = 20
+classFilter:Click()
+assert(dropdown.point[1] == "BOTTOMLEFT")
+dropdown.scripts.OnKeyDown(dropdown, "ESCAPE")
+assert(not dropdown.propagatesKeyboard)
+dropdown.scripts.OnKeyUp(dropdown, "ESCAPE")
+assert(not dropdown:IsShown())
+classFilter:Click()
+assert(dropdown.propagatesKeyboard)
+assert(findText(dropdown, "Mage")).parent:Click()
+assert(not dropdown:IsShown() and UI.classFilter == "MAGE")
+assert(findText(UI.root, "Mage  v")).parent:Click()
+assert(findText(dropdown, "All classes")).parent:Click()
+assert(not dropdown:IsShown() and not UI.classFilter)
+MenuUtil = nil
 
 UI.items.all, UI.items.query = false, ""
 local bag = a.inventory.bags[2]

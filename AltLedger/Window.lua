@@ -32,6 +32,7 @@ function UI.Clear(group)
     local tooltipOwner = GameTooltip and GameTooltip:GetOwner()
     for i = #list, 1, -1 do
         local kind, object = list[i][1], list[i][2]
+        if object == UI.menuOwner then UI.CloseMenu() end
         if object == tooltipOwner then GameTooltip:Hide() end
         if kind == "ScrollFrame" then object:SetScript("OnVerticalScroll", nil) end
         object:Hide()
@@ -147,6 +148,7 @@ function UI.Button(parent, label, x, y, w, h, action, selected)
     skin(button, selected and "selected" or "button")
     button.label:SetText(label or "")
     button.label:SetTextColor(unpack(UI.paper))
+    button.label:SetJustifyH("CENTER")
     button:SetScript("OnClick", action)
     return button
 end
@@ -408,35 +410,71 @@ function UI.Bar(parent, x, y, w, value, maximum, color)
 end
 
 function UI.Menu(owner, options)
-    if MenuUtil and MenuUtil.CreateContextMenu then
-        MenuUtil.CreateContextMenu(owner, function(_, description)
-            for _, option in ipairs(options) do description:CreateButton(option[1], option[2]) end
-        end)
-        return
-    end
+    local sameOwner = UI.menuOwner == owner
     UI.CloseMenu()
+    if sameOwner or #options == 0 then return end
+
+    local menu = UI.dropdown
+    if not menu then
+        menu = CreateFrame("Frame", nil, UI.root)
+        menu:SetFrameStrata("DIALOG")
+        menu:SetClampedToScreen(true)
+        menu:EnableMouse(true)
+        menu:RegisterEvent("GLOBAL_MOUSE_DOWN")
+        menu:SetScript("OnEvent", function(self)
+            local anchor = UI.menuOwner
+            if anchor and not self:IsMouseOver() and not anchor:IsMouseOver() then UI.CloseMenu() end
+        end)
+        menu:SetScript("OnKeyDown", function(self, key)
+            if not (InCombatLockdown and InCombatLockdown()) then self:SetPropagateKeyboardInput(key ~= "ESCAPE") end
+        end)
+        menu:SetScript("OnKeyUp", function(_, key)
+            if key == "ESCAPE" then UI.CloseMenu() end
+        end)
+        UI.dropdown = menu
+    end
+
     local old = UI.group
     UI.group = "menu"
-    local count = math.min(#options, 12)
-    local menu = UI.Panel(UI.root, 0, 0, 240, count * 28 + 12, "root")
+    local rowHeight, count = 26, math.min(#options, 12)
+    local width, height = math.max(164, owner:GetWidth()), count * rowHeight + 12
+    menu:SetSize(width, height)
+    skin(menu, "root")
     menu:ClearAllPoints()
-    menu:SetPoint("TOPLEFT", owner, "BOTTOMLEFT", 0, -4)
-    menu:SetFrameStrata("DIALOG")
-    UI.scroll.menu = 0
-    local area, finish = UI.Scroll(menu, 6, 6, 228, count * 28, "menu")
+    if (owner:GetBottom() or height + 4) < height + 4 then
+        menu:SetPoint("BOTTOMLEFT", owner, "TOPLEFT", 0, 4)
+    else
+        menu:SetPoint("TOPLEFT", owner, "BOTTOMLEFT", 0, -4)
+    end
+    local area, finish
+    local rowWidth = width - 12
+    if #options > count then
+        UI.scroll.menu = 0
+        area, finish = UI.Scroll(menu, 6, 6, rowWidth, count * rowHeight, "menu")
+        rowWidth = rowWidth - 14
+    else
+        area = UI.Frame(menu, 6, 6, rowWidth, count * rowHeight)
+    end
     for i, option in ipairs(options) do
-        UI.Button(area, option[1], 0, (i - 1) * 28, 214, 26, function()
+        local row = UI.Button(area, option[1], 0, (i - 1) * rowHeight, rowWidth, rowHeight - 2, function()
             UI.CloseMenu()
             option[2]()
-        end)
+        end, option[3])
+        row.label:SetJustifyH("LEFT")
+        if option[3] then row.label:SetTextColor(unpack(UI.gold)) end
     end
-    finish(#options * 28)
+    if finish then finish(#options * rowHeight) end
     UI.group = old
+    UI.menuOwner = owner
+    local keyboard = not (InCombatLockdown and InCombatLockdown())
+    menu:EnableKeyboard(keyboard)
+    if keyboard then menu:SetPropagateKeyboardInput(true) end
+    menu:Show()
 end
 
 function UI.CloseMenu()
-    local group = UI.groups.menu
-    if group and group[1] then group[1][2]:SetFrameStrata("MEDIUM") end
+    UI.menuOwner = nil
+    if UI.dropdown then UI.dropdown:Hide() end
     UI.Clear("menu")
 end
 
@@ -532,7 +570,7 @@ function UI.Render()
         local picker = UI.Button(root, "", 55, 102, 216, 32, function(owner)
             local options = {}
             for _, char in ipairs(AL.Characters()) do
-                options[#options + 1] = { AL.DisplayName(char), function() UI.Select(char) end }
+                options[#options + 1] = { AL.DisplayName(char), function() UI.Select(char) end, char == UI.char }
             end
             UI.Menu(owner, options)
         end)

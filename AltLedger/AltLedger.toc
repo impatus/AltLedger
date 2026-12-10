@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Alt Ledger
 ## Notes: A local ledger for your own characters in WoW Forever.
-## Version: 1.2.3
+## Version: 1.2.4
 ## AllowLoadGameType: camelot, forever
 ## SavedVariables: AltLedgerDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09

@@ -61,7 +61,7 @@ function controls.Roster(root, y)
         local options = { { "All classes", function()
             UI.classLabel, UI.classFilter, UI.scroll.roster = nil, nil, 0
             UI.Render()
-        end } }
+        end, not UI.classFilter } }
         local found = {}
         for _, char in ipairs(AL.Characters()) do
             local class, name = char.class, char.className
@@ -70,7 +70,7 @@ function controls.Roster(root, y)
                 options[#options + 1] = { name, function()
                     UI.classFilter, UI.classLabel, UI.scroll.roster = class, name, 0
                     UI.Render()
-                end }
+                end, UI.classFilter == class }
             end
         end
         UI.Menu(owner, options)
@@ -228,8 +228,8 @@ local function searchControls(kind, placeholder)
         end)
         button(root, (state.all and "All alts" or "Selected character") .. "  v", 336, y, 180, 31, function(owner)
             UI.Menu(owner, {
-                { "Selected character", function() state.all = false; UI.Render() end },
-                { "All alts", function() state.all = true; UI.Render() end },
+                { "Selected character", function() state.all = false; UI.Render() end, not state.all },
+                { "All alts", function() state.all = true; UI.Render() end, state.all },
             })
         end)
     end
@@ -553,7 +553,7 @@ function controls.Talents(root, y)
         button(root, specName(spec) .. "  v", 16, y, 210, 31, function(owner)
             local options = {}
             for _, index in ipairs(keys) do
-                options[#options + 1] = { specName(index), function() UI.spec = index; UI.Render() end }
+                options[#options + 1] = { specName(index), function() UI.spec = index; UI.Render() end, index == spec }
             end
             UI.Menu(owner, options)
         end)
@@ -710,7 +710,7 @@ function views.Settings(root)
                 settings.modifier = option
                 AL.RefreshTooltips(true)
                 UI.Refresh()
-            end }
+            end, settings.modifier == option }
         end
         UI.Menu(owner, options)
     end)
