@@ -1,0 +1,20 @@
+## Interface: 16001
+## Title: Alt Ledger
+## Notes: A local ledger for your own characters in WoW Forever.
+## Version: 1.2.3
+## AllowLoadGameType: camelot, forever
+## SavedVariables: AltLedgerDB
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+
+Ledger.lua
+Capture.lua
+Activity.lua
+MailActivity.lua
+AuctionActivity.lua
+Professions.lua
+Talents.lua
+Window.lua
+Views.lua
+ActivityView.lua
+Tooltips.lua
+Main.lua
