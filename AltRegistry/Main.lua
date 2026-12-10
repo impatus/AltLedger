@@ -98,7 +98,7 @@ end
 local minimap
 function AL.UpdateMinimap()
     if not minimap then
-        minimap = CreateFrame("Button", "AltLedgerMinimapButton", Minimap)
+        minimap = CreateFrame("Button", "AltRegistryMinimapButton", Minimap)
         minimap:SetSize(32, 32)
         minimap:SetFrameLevel(Minimap:GetFrameLevel() + 7)
         minimap:RegisterForDrag("RightButton")
@@ -128,7 +128,7 @@ function AL.UpdateMinimap()
         minimap:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
         minimap:SetScript("OnHide", function(self) self:SetScript("OnUpdate", nil) end)
         UI.Hover(minimap, function(tip)
-            tip:SetText("Alt Ledger")
+            tip:SetText("Alt Registry")
             tip:AddLine("Left-click to open  ·  Right-drag to move", .95, .79, .52)
         end)
         place()
@@ -138,7 +138,7 @@ end
 
 local function status()
     local version, build, _, interface = GetBuildInfo()
-    print(("Alt Ledger  ·  WoW %s (%s), interface %s"):format(version, build, interface))
+    print(("Alt Registry  ·  WoW %s (%s), interface %s"):format(version, build, interface))
     local checks = {
         { "Inventory", C_Container and C_Container.GetContainerItemInfo },
         { "Bank", C_Bank and C_Bank.FetchPurchasedBankTabIDs },
@@ -156,7 +156,7 @@ local function status()
     local list = {}
     for _, check in ipairs(checks) do list[#list + 1] = check[1] .. (check[2] and " OK" or " unavailable") end
     print(table.concat(list, "  ·  "))
-    print(("Alt Ledger  ·  %d recorded characters  ·  %s"):format(#AL.Characters(),
+    print(("Alt Registry  ·  %d recorded characters  ·  %s"):format(#AL.Characters(),
         AL.me and ("Current character: " .. AL.DisplayName(AL.me)) or "Waiting for character identity"))
 end
 
@@ -169,8 +169,8 @@ function handlers.ADDON_LOADED(name)
             if AL.mailOpen and AL.mailReady then schedule("mailRetry") end
         end)
     end
-    SLASH_ALTLEDGER1 = "/altledger"
-    SlashCmdList.ALTLEDGER = function(command)
+    SLASH_ALTREGISTRY1 = "/altregistry"
+    SlashCmdList.ALTREGISTRY = function(command)
         if command:match("^%s*status%s*$") then status() else UI.Toggle() end
     end
 end

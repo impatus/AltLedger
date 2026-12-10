@@ -1,6 +1,6 @@
 local _, AL = ...
 
-AL.media = "Interface\\AddOns\\AltLedger\\Media\\"
+AL.media = "Interface\\AddOns\\AltRegistry\\Media\\"
 
 local defaults = { itemTooltips = true, modifier = "Always", includeBank = true, recipeTooltips = true, minimap = true }
 
@@ -25,8 +25,8 @@ function AL.Now()
 end
 
 function AL.Init()
-    AltLedgerDB = AltLedgerDB or {}
-    local db = AltLedgerDB
+    AltRegistryDB = AltRegistryDB or {}
+    local db = AltRegistryDB
     db.realms = db.realms or {}
     db.settings = db.settings or {}
     for key, value in pairs(defaults) do

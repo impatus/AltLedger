@@ -260,10 +260,10 @@ local function boot()
     eventFrames = {}
     GameTooltip.scripts = {}
     local addon = {}
-    for file in io.lines("AltLedger/AltLedger.toc") do
-        if file:match("%.lua$") then assert(loadfile("AltLedger/" .. file))("AltLedger", addon) end
+    for file in io.lines("AltRegistry/AltRegistry.toc") do
+        if file:match("%.lua$") then assert(loadfile("AltRegistry/" .. file))("AltRegistry", addon) end
     end
-    fire("ADDON_LOADED", "AltLedger")
+    fire("ADDON_LOADED", "AltRegistry")
     fire("PLAYER_LOGIN")
     fire("PLAYER_ENTERING_WORLD", true, false)
     runTimers()
@@ -317,7 +317,7 @@ assert(a.recipes[171] == book)
 linked = false
 fire("TRADE_SKILL_CLOSE")
 
-SlashCmdList.ALTLEDGER("")
+SlashCmdList.ALTREGISTRY("")
 local UI = AL.UI
 assert(UI.root:IsShown() and UI.page == "Roster")
 UI.Select(a, "Overview")
@@ -327,7 +327,7 @@ fire("TIME_PLAYED_MSG", 14326)
 fire("PLAYER_LOGOUT")
 assert(a.note == "A note for Alpha" and a.played == 14326)
 
-AltLedgerDB = assert(loadstring("return " .. dump(AltLedgerDB)))()
+AltRegistryDB = assert(loadstring("return " .. dump(AltRegistryDB)))()
 name, realm, clock = "Beta", "Other Realm", clock + 20
 AL = boot()
 local b = AL.me
@@ -358,25 +358,25 @@ assert(tipHas("Total 4") and not tipHas("bank"))
 for _, key in ipairs({ { "Hold Shift", "shift" }, { "Hold Alt", "alt" }, { "Hold Ctrl", "ctrl" } }) do
     settings.modifier = key[1]
     AL.RefreshTooltips(true)
-    assert(not tipHas("Alt Ledger"))
+    assert(not tipHas("Alt Registry"))
     down[key[2]] = true
     fire("MODIFIER_STATE_CHANGED"); runTimers()
-    assert(tipHas("Alt Ledger"))
+    assert(tipHas("Alt Registry"))
     down[key[2]] = false
     fire("MODIFIER_STATE_CHANGED"); runTimers()
-    assert(not tipHas("Alt Ledger"))
+    assert(not tipHas("Alt Registry"))
 end
 settings.itemTooltips = false
 GameTooltip:SetItemByID(2)
 assert(tipHas("Beta") and tipHas("Recipe not learned by"))
 settings.recipeTooltips = false
 AL.RefreshTooltips(true)
-assert(not tipHas("Alt Ledger"))
+assert(not tipHas("Alt Registry"))
 GameTooltip:Hide()
 
 settings.minimap = false
 AL.UpdateMinimap()
-SlashCmdList.ALTLEDGER("")
+SlashCmdList.ALTREGISTRY("")
 UI = AL.UI
 assert(UI.root:IsShown())
 local function clearSearch()
@@ -580,7 +580,7 @@ local firstHidden = assert(hiddenRealm.me, "A hidden realm must not prevent char
 assert(firstHidden.name == "Shared Two" and hiddenRealm.DisplayName(firstHidden) == "Shared Two")
 assert(firstHidden.inventory.free == 3)
 firstHidden.note = "Keep this across reload"
-AltLedgerDB = assert(loadstring("return " .. dump(AltLedgerDB)))()
+AltRegistryDB = assert(loadstring("return " .. dump(AltRegistryDB)))()
 hiddenRealm = boot()
 assert(hiddenRealm.me.note == "Keep this across reload")
 playerGUID = "Player-0-second"
@@ -697,7 +697,7 @@ do
     assert(owner.craftCooldowns[171].entries[17187].readyAt == clock + 7200)
     fire("TRADE_SKILL_CLOSE")
 
-    AltLedgerDB = assert(loadstring("return " .. dump(AltLedgerDB)))()
+    AltRegistryDB = assert(loadstring("return " .. dump(AltRegistryDB)))()
     clock, name = clock + 5000, "New Alt"
     activity = boot()
     owner = activity.db.realms[realm]["Mail Test"]
@@ -707,7 +707,7 @@ do
     crafts = activity.CraftingActivity(owner, clock)
     assert(crafts.ready == 4 and crafts.rows[5].entry.readyAt - clock == 2200)
 
-    SlashCmdList.ALTLEDGER("")
+    SlashCmdList.ALTREGISTRY("")
     local window = activity.UI
     assert(findText(window.root, "Activity")).parent:Click()
     assert(window.page == "Activity" and findText(window.body, "Not checked yet"))
@@ -823,7 +823,7 @@ do
     assert(#activity.AuctionSaleAlerts(sender, clock + 86400) == 0)
     assert(sender.auctions.entries[51].state == "sold" and #sender.auctions.notifications == 0)
     sender.pastAuctionMail = { { auction = "sale", auctionItem = "Legacy Sale", money = 456, at = clock - 900 } }
-    SlashCmdList.ALTLEDGER("")
+    SlashCmdList.ALTREGISTRY("")
     local window = activity.UI
     assert(findText(window.root, "Activity")).parent:Click()
     assert(findText(window.body, "Awaiting auction mail") and findText(window.body, "Linen Cloth"))
@@ -849,7 +849,7 @@ do
     assert(delivery.pendingAuctions[1].payout == 19000 and delivery.pendingAuctions[1].salePrice == 20000)
     assert(findText(window.body, "Awaiting auction mail") and findText(window.body, "11m left"))
     fire("MAIL_CLOSED")
-    AltLedgerDB = assert(loadstring("return " .. dump(AltLedgerDB)))()
+    AltRegistryDB = assert(loadstring("return " .. dump(AltRegistryDB)))()
     clock = clock + 180
     activity = boot()
     sender = activity.me
@@ -867,7 +867,7 @@ do
     fire("MAIL_CLOSED")
     runTimers()
 
-    AltLedgerDB = assert(loadstring("return " .. dump(AltLedgerDB)))()
+    AltRegistryDB = assert(loadstring("return " .. dump(AltRegistryDB)))()
     clock, name, inbox = clock + 30, "Receiver Stone", { oldLetter }
     activity = boot()
     sender = activity.db.realms[realm][altSendGuid]
@@ -884,7 +884,7 @@ do
     assert(delivery.active == 2 and delivery.gold == 2468 and #delivery.transfers == 0)
     assert(sender.sentMail[1].seenAt == clock and sender.sentMail[1].expiresAt == expires)
     assert(delivery.soon[1].expiresAt == expires and delivery.soon[1].items[1].name == "Linen Cloth")
-    SlashCmdList.ALTLEDGER("")
+    SlashCmdList.ALTREGISTRY("")
     local window = activity.UI
     assert(findText(window.root, "Activity")).parent:Click()
     assert(not findText(window.body, "From Sender Stone"))

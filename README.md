@@ -1,6 +1,6 @@
-# Alt Ledger
+# Alt Registry
 
-Alt Ledger is a World of Warcraft: Forever addon that tracks your own characters in one place. It records each alt's inventory, bank, professions, gear, talents, and activity as you play. All records are stored locally in WoW's SavedVariables.
+Alt Registry is a World of Warcraft: Forever addon that tracks your own characters in one place. It records each alt's inventory, bank, professions, gear, talents, and activity as you play. All records are stored locally in WoW's SavedVariables.
 
 ## Features
 
@@ -9,29 +9,28 @@ Alt Ledger is a World of Warcraft: Forever addon that tracks your own characters
 - **Activity** shows mail in transit, letters expiring soon, instance lockouts, and crafting cooldowns.
 - **Tooltips** can show which alts hold an item or still need to learn a recipe.
 
-## Screenshots
-
-**Current character** — Live model, equipped items, and stats.
-
-![Alt Ledger Gear tab showing the current character's 3D model, equipment slots, and stats](docs/screenshots/gear-current.png)
-
-**Offline alt** — Portrait, last recorded gear, and stats.
-
-![Alt Ledger Gear tab showing an offline alt's portrait, equipment slots, and stats](docs/screenshots/gear-alt.png)
-
 ## Install
 
-1. Download [AltLedger.zip](https://github.com/impatus/AltLedger/releases/latest/download/AltLedger.zip) and extract it.
-2. Copy the extracted `AltLedger` folder into `World of Warcraft/_forever_/Interface/AddOns`. The addon's `.toc` file should be at `Interface/AddOns/AltLedger/AltLedger.toc`.
-3. Start WoW Forever, enable **Alt Ledger** in the addon list, and enter `/altledger`. You can also click the red wax seal on the minimap. Right-drag the button to move it.
+1. Download [AltRegistry.zip](https://github.com/impatus/AltRegistry/releases/latest/download/AltRegistry.zip) and extract it.
+2. Copy the extracted `AltRegistry` folder into `World of Warcraft/_forever_/Interface/AddOns`. The addon's `.toc` file should be at `Interface/AddOns/AltRegistry/AltRegistry.toc`.
+3. Start WoW Forever, enable **Alt Registry** in the addon list, and enter `/altregistry`. You can also click the red wax seal on the minimap. Right-drag the button to move it.
 
 Log in on each alt to build the roster. Open each alt's bank, mailbox, and profession windows to record those snapshots.
 
-Built for **WoW Forever 1.60.1, build 71309** and addon interface **16001**. Run `/altledger status` to check the current build and supported addon APIs.
+Built for **WoW Forever 1.60.1, build 71309** and addon interface **16001**. Run `/altregistry status` to check the current build and supported addon APIs.
+
+### Upgrading from Alt Ledger
+
+These steps apply to Alt Ledger v1.2.4 and earlier from this repository.
+
+1. Exit WoW completely to save your latest data.
+2. In `_forever_/WTF/Account/<account>/SavedVariables`, copy `AltLedger.lua` to `AltRegistry.lua`. Keep the original as a backup. If `AltRegistry.lua` already exists, keep both files until you decide which records to use.
+3. In the new `AltRegistry.lua` file, change the first assignment from `AltLedgerDB = {` to `AltRegistryDB = {`.
+4. Move this project's old `AltLedger` folder out of `Interface/AddOns`. Install `AltRegistry`, start WoW, and enter `/altregistry` to check your records.
 
 ## Data
 
-The account-wide **AltLedgerDB** SavedVariables file stores each character's record under the realm when the client provides it. On Forever, a hidden realm is stored as unknown. The addon uses the player's character ID when available and the full character name otherwise. WoW writes those records on **/reload**, logout and clean exit. Character notes are saved as you type.
+The account-wide **AltRegistryDB** SavedVariables file stores each character's record under the realm when the client provides it. On Forever, a hidden realm is stored as unknown. The addon uses the player's character ID when available and the full character name otherwise. WoW writes those records on **/reload**, logout and clean exit. Character notes are saved as you type.
 
 Inventory and character-bank snapshots preserve the container layout and empty slots. Bank tabs are recorded while the character bank is accessible. Account-bank items are shared by the game and sit outside the per-character ledger. Recipe tooltips use each character's recorded profession book and ignore skill requirements. A profession book that has never been scanned cannot confirm whether its owner has learned a recipe.
 
@@ -54,6 +53,6 @@ Run the local regression check from the project root using Lua 5.1. It uses simu
 lua tests/smoke.lua
 ```
 
-To verify in the game, open **/altledger** on two characters and save a different note on each. On one character, record a bank and a profession before using **/reload**. Check the notes, search results, bank timestamps and the other character's **Not scanned yet** state. While hovering an item shared by both characters, press and release each configured modifier. Check **Include Bank**, the independent recipe tooltip switch, both Gear portraits, and talent ranks and prerequisites against the game's talent window.
+To verify in the game, open **/altregistry** on two characters and save a different note on each. On one character, record a bank and a profession before using **/reload**. Check the notes, search results, bank timestamps and the other character's **Not scanned yet** state. While hovering an item shared by both characters, press and release each configured modifier. Check **Include Bank**, the independent recipe tooltip switch, both Gear portraits, and talent ranks and prerequisites against the game's talent window.
 
 To verify Activity, send an item between two registered alts and check **In transit** before and after opening the recipient's mailbox. When you see a sale notification, check **Awaiting auction mail** and compare its payout with the sale letter when it arrives. Compare **Expiring soon** with the mailbox. On a character with a saved instance or a learned transmute or Mooncloth recipe, compare the timer with the game's instance or profession window. Use **/reload** and switch characters to check that the timers still count from the original expiry. On a long recipe list, drag the scrollbar in both directions and check that the wheel still works.

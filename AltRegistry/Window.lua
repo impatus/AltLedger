@@ -168,7 +168,7 @@ function UI.Hover(frame, draw)
 end
 
 function UI.ItemHover(frame, item)
-    frame.altLedgerItem = item
+    frame.altRegistryItem = item
     UI.Hover(frame, function(tooltip)
         if item.link then
             tooltip:SetHyperlink(item.link)
@@ -199,7 +199,7 @@ function UI.Icon(parent, x, y, size, icon, corner, quality, dimmed)
     button.corner:SetText(corner or "")
     button.corner:SetTextColor(unpack(UI.paper))
     button.corner:SetAlpha(1)
-    button.altLedgerItem = nil
+    button.altRegistryItem = nil
     if quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality] then
         local color = ITEM_QUALITY_COLORS[quality]
         tint(button.skin.rim, { color.r, color.g, color.b })
@@ -601,7 +601,7 @@ function UI.Toggle()
     if not AL.db then return end
     if not AL.me and AL.Login() then AL.IndexItems() end
     if not UI.root then
-        local root = CreateFrame("Frame", "AltLedgerWindow", UIParent)
+        local root = CreateFrame("Frame", "AltRegistryWindow", UIParent)
         UI.root = root
         root:SetSize(UI.width, UI.height)
         root:SetPoint("CENTER")
@@ -624,7 +624,7 @@ function UI.Toggle()
         header:SetScript("OnMouseUp", function() root:StopMovingOrSizing() end)
         local book = UI.Icon(header, 8, 5, 42, AL.media .. "ALTIkon")
         book.icon:SetTexCoord(0, 1, 0, 1)
-        UI.Text(header, "Alt Ledger", 29, 59, 5, 330, 42)
+        UI.Text(header, "Alt Registry", 29, 59, 5, 330, 42)
         local banner = root:CreateTexture(nil, "ARTWORK")
         banner:SetTexture(AL.media .. "ALTBanner")
         banner:SetTexCoord(0, 1, 0, 180 / 256)
@@ -652,7 +652,7 @@ function UI.Toggle()
             UI.CloseMenu()
             GameTooltip:Hide()
         end)
-        table.insert(UISpecialFrames, "AltLedgerWindow")
+        table.insert(UISpecialFrames, "AltRegistryWindow")
     elseif UI.root:IsShown() then
         UI.root:Hide()
         return

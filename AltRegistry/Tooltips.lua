@@ -19,7 +19,7 @@ local function addLedgerLines(tip, itemID, showCounts)
     local missing = settings.recipeTooltips and AL.MissingRecipe(itemID)
     if total <= 0 and not (missing and #missing > 0) then return end
     tip:AddLine(" ")
-    tip:AddLine(total > 0 and ("Alt Ledger  ·  Total " .. total) or "Alt Ledger", .98, .76, .38)
+    tip:AddLine(total > 0 and ("Alt Registry  ·  Total " .. total) or "Alt Registry", .98, .76, .38)
     for _, row in ipairs(rows) do
         local name = AL.DisplayName(row.char)
         local quantity = row.inventory .. " bags"
@@ -49,7 +49,7 @@ function AL.SetupTooltips()
         local showCounts = AL.ShowItemCounts()
         tracked[tip] = showCounts
         local owner = tip:GetOwner()
-        local item = owner and owner.altLedgerItem
+        local item = owner and owner.altRegistryItem
         if item and item.durability and item.maxDurability then
             tip:AddLine(("Saved durability  %d / %d"):format(item.durability, item.maxDurability), .87, .75, .54)
         end

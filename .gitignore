@@ -2,6 +2,12 @@
 /WTF/
 /AltLedgerDB.lua
 /AltLedgerDB.lua.bak
+AltLedger.lua
+AltLedger.lua.bak
+/AltRegistryDB.lua
+/AltRegistryDB.lua.bak
+AltRegistry.lua
+AltRegistry.lua.bak
 .DS_Store
 Desktop.ini
 Thumbs.db

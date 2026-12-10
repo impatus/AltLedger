@@ -716,5 +716,5 @@ function views.Settings(root)
     end)
     switch("Include Bank", "includeBank", 213, "Include recorded bank items in character rows and the total.")
     switch("Recipe tooltips", "recipeTooltips", 312, "Show characters whose recorded profession book lacks the recipe.")
-    switch("Minimap button", "minimap", 411, "Open Alt Ledger at any time with /altledger.")
+    switch("Minimap button", "minimap", 411, "Open Alt Registry at any time with /altregistry.")
 end
