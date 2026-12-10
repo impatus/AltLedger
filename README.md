@@ -9,6 +9,16 @@ Alt Ledger is a World of Warcraft: Forever addon that tracks your own characters
 - **Activity** shows mail in transit, letters expiring soon, instance lockouts, and crafting cooldowns.
 - **Tooltips** can show which alts hold an item or still need to learn a recipe.
 
+## Screenshots
+
+**Current character** — Live model, equipped items, and stats.
+
+![Alt Ledger Gear tab showing the current character's 3D model, equipment slots, and stats](docs/screenshots/gear-current.png)
+
+**Offline alt** — Portrait, last recorded gear, and stats.
+
+![Alt Ledger Gear tab showing an offline alt's portrait, equipment slots, and stats](docs/screenshots/gear-alt.png)
+
 ## Install
 
 1. Download [AltLedger.zip](https://github.com/impatus/AltLedger/releases/latest/download/AltLedger.zip) and extract it.
